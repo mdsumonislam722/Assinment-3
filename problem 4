@@ -1,0 +1,29 @@
+//Problem-04: Bonus Score Calculator
+function bonusScore(scores) {
+
+
+    if (!Array.isArray(scores)) {
+        return "Invalid";
+    }
+
+    if (scores.length === 0) {
+        return "Invalid";
+    }
+
+    for (let i = 0; i < scores.length; i++) {
+        if (typeof scores[i] !== "number") {
+            return "Invalid";
+        }
+    }
+
+    const updatedScores = scores.map(function (score) {
+        return score + 10;
+    });
+
+
+    const totalScore = updatedScores.reduce(function (total, score) {
+        return total + score;
+    }, 0);
+
+    return totalScore;
+}

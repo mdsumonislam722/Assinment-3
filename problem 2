@@ -1,0 +1,27 @@
+//Problem-02: Active User Filter
+function filterActiveUsers(users) {
+
+    if (!Array.isArray(users)) {
+        return "Invalid";
+    }
+
+    if (users.length === 0) {
+        return "Invalid";
+    }
+
+    for (let i = 0; i < users.length; i++) {
+        if (
+            typeof users[i] !== "object" ||
+            users[i] === null ||
+            !("isActive" in users[i])
+        ) {
+            return "Invalid";
+        }
+    }
+
+    const activeUsers = users.filter(function (user) {
+        return user.isActive === true;
+    });
+
+    return activeUsers;
+}
